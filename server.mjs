@@ -270,42 +270,25 @@ function formatExpirationText(expMs, lang = 'en') {
   }) + ' UTC';
 }
 
-function buildTrialEmailHtml({ workshopName, managerName, downloadUrl, expiresText, origin, lang = 'en' }) {
-  const isEs = lang === 'es';
+function buildTrialEmailHtml({ workshopName, managerName, downloadUrl, expiresText, origin }) {
   const logoUrl = `${origin}/assets/slyce-logo-hd.png`;
-  const title = isEs
-    ? 'Tu enlace de descarga de Slyce PRO (Prueba Gratis 7 Días)'
-    : 'Your Slyce PRO Installer & 7-Day Free Trial Link';
-  const greeting = isEs
-    ? `Hola <strong>${escapeHtml(managerName)}</strong>,`
-    : `Hello <strong>${escapeHtml(managerName)}</strong>,`;
-  const intro = isEs
-    ? `Tu solicitud para <strong>${escapeHtml(workshopName)}</strong> ha sido registrada. Usa el siguiente botón para descargar el instalador oficial de Windows y activar tu prueba completa de 7 días.`
-    : `Your download request for <strong>${escapeHtml(workshopName)}</strong> is ready. Click below to download the official Windows installer and activate your full 7-day trial.`;
-  const cta = isEs ? 'Descargar Slyce PRO para Windows' : 'Download Slyce PRO for Windows';
-  const stepsTitle = isEs ? 'Cómo activar tu prueba de 7 días:' : 'How to activate your 7-day trial:';
-  const steps = isEs
-    ? [
-        '1. Ejecuta <strong>Slyce_PRO_Setup.exe</strong> en tu PC con Windows 10/11 (64-bit).',
-        '2. Abre <strong>Slyce PRO</strong> y entra al icono de <strong>Cuenta</strong> en la barra izquierda.',
-        '3. Haz clic en <strong>Iniciar Prueba 7 Días</strong> para habilitar PPF Exterior, Interior y Polarizado al instante.',
-      ]
-    : [
-        '1. Run <strong>Slyce_PRO_Setup.exe</strong> on your Windows 10/11 (64-bit) PC.',
-        '2. Launch <strong>Slyce PRO</strong> and open the <strong>Account</strong> panel on the left sidebar.',
-        '3. Click <strong>Start 7-Day Trial</strong> to unlock Exterior PPF, Interior PPF, and Window Tint immediately.',
-      ];
-  const expiryLine = isEs
-    ? `Este enlace privado expira el <strong>${escapeHtml(expiresText)}</strong>.`
-    : `This private link expires on <strong>${escapeHtml(expiresText)}</strong>.`;
-  const footerLine = isEs
-    ? `¿Necesitas ayuda configurando tu plotter? Escríbenos a <a href="mailto:${SUPPORT_EMAIL}" style="color:#38BDF8;text-decoration:none;">${SUPPORT_EMAIL}</a>.`
-    : `Need help connecting your plotter? Contact us at <a href="mailto:${SUPPORT_EMAIL}" style="color:#38BDF8;text-decoration:none;">${SUPPORT_EMAIL}</a>.`;
+  const title = 'Your Slyce PRO Temporary Download Link & 7-Day Free Trial';
+  const greeting = `Hello <strong>${escapeHtml(managerName)}</strong>,`;
+  const intro = `Your request for <strong>${escapeHtml(workshopName)}</strong> has been registered. Use the private temporary download link below to download the official Windows installer and activate your full 7-day free trial.`;
+  const cta = 'Download Slyce PRO (Temporary Link)';
+  const stepsTitle = 'How to activate your 7-day free trial:';
+  const steps = [
+    '1. Run <strong>Slyce_PRO_Setup.exe</strong> on your Windows 10/11 (64-bit) PC.',
+    '2. Launch <strong>Slyce PRO</strong> and open the <strong>Account</strong> panel on the left sidebar.',
+    '3. Click <strong>Start 7-Day Trial</strong> to unlock Exterior PPF, Interior PPF, and Window Tint immediately.',
+  ];
+  const expiryLine = `This private temporary download link expires on <strong>${escapeHtml(expiresText)}</strong>.`;
+  const footerLine = `Need help connecting your plotter? Contact us at <a href="mailto:${SUPPORT_EMAIL}" style="color:#38BDF8;text-decoration:none;">${SUPPORT_EMAIL}</a>.`;
 
   return {
     subject: title,
     html: `<!doctype html>
-<html lang="${isEs ? 'es' : 'en'}">
+<html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:28px 14px;background:#040507;color:#f3f5fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background:#0b0d13;border:1px solid rgba(255,255,255,0.1);border-radius:18px;overflow:hidden;">
@@ -316,7 +299,7 @@ function buildTrialEmailHtml({ workshopName, managerName, downloadUrl, expiresTe
     </tr>
     <tr>
       <td style="padding:26px 28px;">
-        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#38BDF8;font-weight:700;margin-bottom:10px;">${isEs ? 'PRUEBA OFICIAL 7 DÍAS' : 'OFFICIAL 7-DAY FREE TRIAL'}</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#38BDF8;font-weight:700;margin-bottom:10px;">OFFICIAL 7-DAY FREE TRIAL</div>
         <h1 style="margin:0 0 14px;font-size:21px;line-height:1.25;color:#ffffff;">${escapeHtml(title)}</h1>
         <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#cbd5e1;">${greeting}</p>
         <p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#cbd5e1;">${intro}</p>
@@ -754,9 +737,8 @@ const server = http.createServer(async (req, res) => {
         workshopName,
         managerName,
         downloadUrl,
-        expiresText: formatExpirationText(expMs, lang),
+        expiresText: formatExpirationText(expMs, 'en'),
         origin,
-        lang,
       });
       const emailRes = await sendResendEmail({
         to: email,
