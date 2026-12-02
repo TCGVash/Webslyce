@@ -526,12 +526,12 @@ function renderLegalStandalonePage(kind, lang = 'en') {
           ])
     : (isEs
         ? [
-            ['1. Licencia Comercial B2B', 'Slyce LLC otorga una licencia temporal, no exclusiva e intransferible para operar Slyce PRO en una estación Windows autorizada por clave.'],
+            ['1. Licencia Comercial B2B', 'Slyce otorga una licencia temporal, no exclusiva e intransferible para operar Slyce PRO en una estación Windows autorizada por clave.'],
             ['2. Planes y Prueba de 7 Días', 'Acceso Completo All-Access (PPF Exterior, PPF Interior y Polarizado): $80 USD / 1 Mes, $400 USD / 6 Meses (1 Mes Gratis) o $800 USD / 12 Meses (2 Meses Gratis). La prueba de 7 días aplica una vez por equipo/correo.'],
             ['3. Propiedad Intelectual y Descargo Técnico', 'Patrones, bytecode y bóveda AES-256-GCM están protegidos por derechos de autor y DMCA. El taller es responsable de calibrar plotter y cuchilla antes de cortar film real.'],
           ]
         : [
-            ['1. B2B Commercial Software License', 'Slyce LLC grants a limited, revocable, non-transferable license to run Slyce PRO on one authorized Windows workstation per active key (SLY-...).'],
+            ['1. B2B Commercial Software License', 'Slyce grants a limited, revocable, non-transferable license to run Slyce PRO on one authorized Windows workstation per active key (SLY-...).'],
             ['2. Subscriptions & 7-Day Free Trial', 'Slyce PRO All-Access covers Exterior PPF, Interior PPF, and Window Tint: $80 USD / 1 Month, $400 USD / 6 Months (1 Month Free), or $800 USD / 12 Months (2 Months Free). One 7-day free trial per workstation, email, and phone.'],
             ['3. Intellectual Property & Installer Disclaimer', 'All vector geometry and AES-256-GCM vault assets are protected under US copyright & DMCA law. Installers must verify plotter calibration (100 mm XY scale), blade depth, and film alignment before production cuts.'],
           ]);

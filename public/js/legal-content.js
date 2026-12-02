@@ -11,7 +11,7 @@ export const TERMS_SECTIONS = {
   en: [
     {
       title: '1. Legal Relationship & License Grant',
-      body: 'Slyce PRO ("the Software"), owned by Slyce LLC ("the Provider"), operates alongside its CAM cutting engine, encrypted vector pattern vault, and Slyce Cloud synchronization infrastructure at slycepro.com. By downloading, installing, requesting a 7-day trial, or subscribing to a license, the automotive shop or commercial entity ("the User") agrees to this Agreement for strictly professional B2B use by individuals aged 18 and older.',
+      body: 'Slyce PRO ("the Software"), owned by Slyce ("the Provider"), operates alongside its CAM cutting engine, encrypted vector pattern vault, and Slyce Cloud synchronization infrastructure at slycepro.com. By downloading, installing, requesting a 7-day trial, or subscribing to a license, the automotive shop or commercial entity ("the User") agrees to this Agreement for strictly professional B2B use by individuals aged 18 and older.',
     },
     {
       title: '2. Scope of the Single Commercial License',
@@ -27,7 +27,7 @@ export const TERMS_SECTIONS = {
     },
     {
       title: '5. Intellectual Property, Vault Encryption & Anti-Extraction (DMCA)',
-      body: 'All pattern geometry, Auto-Nesting algorithms, V8 bytecode, UI assets, and encrypted AES-256-GCM archives remain the exclusive intellectual property of Slyce LLC, protected under United States copyright law, DMCA (17 U.S.C. § 1201), and international treaties. Reverse engineering, memory dumping, intercepting HP-GL/GP-GL frames toward virtual printers/file spools, automated scraping, or commercial resale of pre-cut kit stock is strictly prohibited.',
+      body: 'All pattern geometry, Auto-Nesting algorithms, V8 bytecode, UI assets, and encrypted AES-256-GCM archives remain the exclusive intellectual property of Slyce, protected under United States copyright law, DMCA (17 U.S.C. § 1201), and international treaties. Reverse engineering, memory dumping, intercepting HP-GL/GP-GL frames toward virtual printers/file spools, automated scraping, or commercial resale of pre-cut kit stock is strictly prohibited.',
     },
     {
       title: '6. Hardware Binding, Transfers & Connectivity',
@@ -45,7 +45,7 @@ export const TERMS_SECTIONS = {
   es: [
     {
       title: '1. Objeto Contractual y Otorgamiento de Licencia',
-      body: 'Slyce PRO ("el Software"), operado por Slyce LLC ("el Proveedor"), comprende la aplicación de escritorio CAM, la bóveda cifrada de moldes automotrices y los servicios en la nube en slycepro.com. Al descargar, instalar, solicitar prueba gratuita de 7 días o activar una licencia, el taller ("el Usuario") acepta este contrato para uso estrictamente comercial B2B siendo mayor de 18 años.',
+      body: 'Slyce PRO ("el Software"), operado por Slyce ("el Proveedor"), comprende la aplicación de escritorio CAM, la bóveda cifrada de moldes automotrices y los servicios en la nube en slycepro.com. Al descargar, instalar, solicitar prueba gratuita de 7 días o activar una licencia, el taller ("el Usuario") acepta este contrato para uso estrictamente comercial B2B siendo mayor de 18 años.',
     },
     {
       title: '2. Alcance de la Licencia Comercial Única',
@@ -61,7 +61,7 @@ export const TERMS_SECTIONS = {
     },
     {
       title: '5. Propiedad Intelectual, Cifrado AES-256-GCM y Anti-Extracción',
-      body: 'La base vectorial, algoritmos de Auto-Nesting, bytecode e infraestructura AES-256-GCM pertenecen exclusivamente a Slyce LLC bajo protección DMCA (17 U.S.C. § 1201) y tratados internacionales. Queda prohibida la ingeniería inversa, captura de tramas HP-GL/GP-GL hacia impresoras virtuales, extracción automatizada o precorte masivo para reventa de kits.',
+      body: 'La base vectorial, algoritmos de Auto-Nesting, bytecode e infraestructura AES-256-GCM pertenecen exclusivamente a Slyce bajo protección DMCA (17 U.S.C. § 1201) y tratados internacionales. Queda prohibida la ingeniería inversa, captura de tramas HP-GL/GP-GL hacia impresoras virtuales, extracción automatizada o precorte masivo para reventa de kits.',
     },
     {
       title: '6. Vinculación a Hardware y Traslado de Equipo',

@@ -227,7 +227,7 @@ export const WEB_COPY = {
       termsLink: 'Terms & EULA',
       privacyLink: 'Privacy Policy',
       cloudLink: 'Shop Cloud Portal',
-      copyright: '© 2026 Slyce LLC · Slyce PRO. All rights reserved.',
+      copyright: '© 2026 Slyce · Slyce PRO. All rights reserved.',
     },
     modals: {
       trialEyebrow: 'OFFICIAL 7-DAY FREE TRIAL',
@@ -401,7 +401,7 @@ export const WEB_COPY = {
       termsLink: 'Términos y Licencia',
       privacyLink: 'Política de Privacidad',
       cloudLink: 'Portal Cloud',
-      copyright: '© 2026 Slyce LLC · Slyce PRO. Todos los derechos reservados.',
+      copyright: '© 2026 Slyce · Slyce PRO. Todos los derechos reservados.',
     },
     modals: {
       trialEyebrow: 'PRUEBA OFICIAL 7 DÍAS',
