@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slyce PRO — Precision CAM Pattern Software for PPF &amp; Window Tint</title>
+  <meta name="description" content="Commercial CAD/CAM cutting software for automotive PPF &amp; Window Tint workshops. Auto-Nesting, G0/G1 Blade Path simulation, and direct plotter output." />
+  <link rel="icon" type="image/x-icon" href="/assets/slyce-badge.ico" />
+  <link rel="apple-touch-icon" href="/assets/slyce-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.0" />
+</head>
+<body>
+  <!-- Custom Desktop Cursor -->
+  <div id="customCursor" class="custom-cursor" aria-hidden="true">
+    <span id="customCursorLabel" class="custom-cursor-label"></span>
+  </div>
+
+  <!-- Fixed Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Slyce PRO Home">
+        <img src="/assets/slyce-logo-hd.png" alt="Slyce" class="brand-logo" />
+        <span class="brand-wordmark">Slyce</span>
+        <span class="brand-tag">PRO</span>
+      </a>
+
+      <div class="header-right-cluster">
+        <div class="mode-switch" role="group" aria-label="Film mode">
+          <button id="hdrModePpf" type="button" class="mode-switch-btn is-active" data-i18n="nav.modePpf">PPF Cut</button>
+          <button id="hdrModeTint" type="button" class="mode-switch-btn" data-i18n="nav.modeTint">Window Tint</button>
+        </div>
+
+        <button id="langSwitchBtn" type="button" class="lang-switch-btn" aria-label="Switch language EN / ES" title="Switch website language to Español">
+          <span class="lang-code is-current" data-lang-code="en">EN</span>
+          <span aria-hidden="true">/</span>
+          <span class="lang-code" data-lang-code="es">ES</span>
+        </button>
+
+        <button id="hdrTrialBtn" type="button" class="header-cta" data-i18n="nav.ctaTrial">7-Day Free Trial</button>
+
+        <button id="menuToggleBtn" type="button" class="menu-toggle-btn" aria-expanded="false" aria-controls="navCurtain">
+          <span class="menu-dots" aria-hidden="true"><span></span><span></span></span>
+          <span data-i18n="nav.ctaMenu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Curtain Navigation -->
+  <nav id="navCurtain" class="nav-curtain" aria-label="Primary menu">
+    <div class="nav-curtain-inner">
+      <div class="curtain-links">
+        <a href="#inicio" class="curtain-link"><span class="num">01</span><span data-i18n="nav.drawerLinks.home">Overview</span></a>
+        <a href="#simulador" class="curtain-link"><span class="num">02</span><span data-i18n="nav.drawerLinks.simulator">Live CAM Simulator</span></a>
+        <a href="#arquitectura" class="curtain-link"><span class="num">03</span><span data-i18n="nav.drawerLinks.architecture">Desktop Interface</span></a>
+        <a href="#flujo" class="curtain-link"><span class="num">04</span><span data-i18n="nav.drawerLinks.workflow">Workflow</span></a>
+        <a href="#planes" class="curtain-link"><span class="num">05</span><span data-i18n="nav.drawerLinks.plans">Plans ($80 USD)</span></a>
+        <a href="#faq" class="curtain-link"><span class="num">06</span><span data-i18n="nav.drawerLinks.faq">FAQ</span></a>
+      </div>
+
+      <aside class="curtain-aside">
+        <img src="/assets/slyce-logo-hd.png" alt="Slyce PRO" style="height:30px;width:auto;object-fit:contain;align-self:flex-start;" />
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#98a2b8;" data-i18n="nav.drawerCaption">
+          Automotive CAM Cutting Software · Windows 10/11 (x64)
+        </p>
+        <button id="curtainTrialBtn" type="button" class="btn-pill btn-pill-accent" data-i18n="hero.ctaPrimary">Start 7-Day Free Trial</button>
+      </aside>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section + WebGL2 Pattern Bed -->
+    <section id="inicio" class="hero-section">
+      <canvas id="heroGlCanvas" class="hero-canvas-layer" aria-hidden="true"></canvas>
+      <canvas id="heroVectorCanvas" class="hero-canvas-layer" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div>
+          <div class="eyebrow" data-i18n="hero.eyebrow">AUTONOMOUS CAM ENGINE · PPF &amp; WINDOW TINT</div>
+          <h1 class="hero-headline" data-lines-split>
+            <span class="reveal-line" data-i18n="hero.headlineLine1">Precision cutting.</span><br />
+            <span class="reveal-line accent-phrase" data-i18n="hero.headlineLine2">Zero film wasted.</span>
+          </h1>
+          <p class="hero-lead" data-reveal data-i18n="hero.lead">
+            Select any vehicle, auto-nest patterns inside your exact roll width, preview G0/G1 blade order, and send straight to your plotter over USB COM, Wi-Fi/LAN, or Windows Spool.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <button id="heroTrialBtn" type="button" class="btn-pill btn-pill-accent" data-i18n="hero.ctaPrimary">
+              Start 7-Day Free Trial
+            </button>
+            <a href="#simulador" class="btn-pill" data-i18n="hero.ctaSecondary">
+              Launch Live Simulator
+            </a>
+          </div>
+
+          <div class="hero-trust-row" data-reveal>
+            <div class="hero-trust-item"><span class="hero-trust-dot"></span><span data-i18n="hero.trust1">35,000+ Vehicle Vault</span></div>
+            <div class="hero-trust-item"><span class="hero-trust-dot"></span><span data-i18n="hero.trust2">HP-GL / GP-GL Direct Output</span></div>
+            <div class="hero-trust-item"><span class="hero-trust-dot"></span><span data-i18n="hero.trust3">No Credit Card Trial</span></div>
+          </div>
+        </div>
+
+        <a href="#arquitectura" id="heroMiniCard" class="hero-mini-card" data-cursor="INSPECT" data-reveal>
+          <div class="mini-card-top">
+            <span class="mini-card-badge" data-i18n="hero.miniLabel">LIVE WORKBENCH CAPTURE</span>
+            <span id="miniCardNum" class="mini-card-num">01 / 04</span>
+          </div>
+          <div class="mini-card-screen">
+            <img id="miniCardImg" class="mini-card-img" src="/assets/screens/screen_tint.png" alt="Slyce PRO Worktable" />
+          </div>
+          <div class="mini-card-footer">
+            <div>
+              <div id="miniCardTitle" class="mini-card-title">Window Tint Worktable</div>
+              <div id="miniCardSub" class="mini-card-sub">Auto-Nesting · 40" Roll</div>
+            </div>
+            <span class="mini-card-link" data-i18n="hero.miniCta">Inspect Desktop App →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive 1:1 Worktable Simulator -->
+    <section id="simulador" class="section-shell">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="simulator.eyebrow">INTERACTIVE 1:1 WORKTABLE DEMO</div>
+          <h2 class="section-title" data-lines-split>
+            <span class="reveal-line" data-i18n="simulator.titleLine1">Test the real CAM engine</span><br />
+            <span class="reveal-line muted-line" data-i18n="simulator.titleLine2">right inside your browser.</span>
+          </h2>
+          <p class="section-subtitle" data-reveal data-i18n="simulator.subtitle">
+            Sample vehicle loaded from Slyce PRO: 2026 Mazda CX-30 4D SUV. Drag patterns, inspect dimensions, toggle Window Tint / PPF Exterior, run Auto-Nesting, or simulate the plotter blade.
+          </p>
+        </div>
+
+        <div id="simulatorContainer" class="sim-shell" data-reveal>
+          <div class="sim-topbar">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+              <div id="simVehicleLabel" class="sim-vehicle-pill">
+                <span class="mono-yr">2026</span> Mazda CX-30 4D SUV · Standard
+              </div>
+              <div class="sim-mod-tabs" role="tablist">
+                <button id="btnModTint" type="button" class="sim-mod-btn is-active" data-i18n="simulator.modTint">Window Tint</button>
+                <button id="btnModPpf" type="button" class="sim-mod-btn" data-i18n="simulator.modPpf">PPF Exterior</button>
+              </div>
+            </div>
+
+            <div class="sim-roll-group">
+              <span class="sim-roll-label" data-i18n="simulator.badgeRoll">ROLL WIDTH</span>
+              <button type="button" class="sim-roll-btn" data-roll-cm="61">24"</button>
+              <button type="button" class="sim-roll-btn" data-roll-cm="91.4">36"</button>
+              <button type="button" class="sim-roll-btn is-active" data-roll-cm="101.6">40"</button>
+              <button type="button" class="sim-roll-btn" data-roll-cm="152.4">60"</button>
+            </div>
+          </div>
+
+          <div class="sim-toolbar">
+            <div class="sim-tool-cluster">
+              <button id="btnAddStandardKit" type="button" class="sim-btn" data-i18n="simulator.btnFullKit">Load Full Kit</button>
+              <button id="btnAutoNest" type="button" class="sim-btn" data-i18n="simulator.btnAutoNest">Auto-Nest</button>
+              <button id="btnCamPreview" type="button" class="sim-btn" data-i18n="simulator.btnCamPreview">Blade Path</button>
+              <button id="btnUndo" type="button" class="sim-btn" disabled title="Ctrl+Z">↺</button>
+              <button id="btnRedo" type="button" class="sim-btn" disabled title="Ctrl+Y">↻</button>
+              <button id="btnRotLeft" type="button" class="sim-btn" data-i18n="simulator.btnRotLeft">-90°</button>
+              <button id="btnRotRight" type="button" class="sim-btn" data-i18n="simulator.btnRotRight">+90°</button>
+              <button id="btnMirrorH" type="button" class="sim-btn" data-i18n="simulator.btnMirrorH">Flip H</button>
+              <button id="btnMirrorV" type="button" class="sim-btn" data-i18n="simulator.btnMirrorV">Flip V</button>
+              <button id="btnUngroupPiece" type="button" class="sim-btn" data-i18n="simulator.btnUngroup">Split Parts</button>
+              <button id="btnDuplicate" type="button" class="sim-btn" data-i18n="simulator.btnDuplicate">Duplicate</button>
+              <button id="btnDeletePiece" type="button" class="sim-btn sim-btn-danger" data-i18n="simulator.btnDelete">Delete</button>
+              <button id="btnFitView" type="button" class="sim-btn" data-i18n="simulator.btnFitView">Fit Roll</button>
+              <button id="btnClearTable" type="button" class="sim-btn" data-i18n="simulator.btnClearTable">Clear</button>
+            </div>
+
+            <button id="btnCutNow" type="button" class="sim-btn sim-btn-cut">
+              <span id="btnCutLabel" data-i18n="simulator.btnCutNow">SEND TO CUT</span>
+            </button>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-canvas-wrap" data-cursor="DRAG">
+              <canvas id="workbenchCanvas"></canvas>
+
+              <div class="sim-inspector-bar">
+                <div id="simInspectorEmpty" class="sim-inspector-empty" data-i18n="simulator.selectedPieceEmpty">
+                  Click any piece on the bed to inspect rotation, dimensions, or edge offset.
+                </div>
+                <div id="simInspectorFields" class="sim-inspector-fields hidden">
+                  <strong id="inspPieceName" style="color:#38BDF8;">—</strong>
+                  <label class="sim-field-group">
+                    <span data-i18n="simulator.statAngle">Rotation</span>
+                    <input id="inspAngle" type="number" step="15" value="0" />°
+                  </label>
+                  <label class="sim-field-group">
+                    <span data-i18n="simulator.statMargin">Margin Offset (cm)</span>
+                    <input id="inspMarginCm" type="number" step="0.2" min="-2" max="6" value="0" />
+                  </label>
+                  <div id="simCutoutsStrip" class="sim-cutouts-strip"></div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="sim-sidebar">
+              <div class="sim-sidebar-head">
+                <span data-i18n="simulator.piecesHeader">VEHICLE PATTERNS</span>
+                <span>CX-30</span>
+              </div>
+              <div id="piecesList" class="sim-pieces-list"></div>
+            </aside>
+          </div>
+
+          <div class="sim-statusbar">
+            <div class="sim-stats-strip">
+              <span><span data-i18n="simulator.statPieces">On Bed</span>: <strong id="simStatPieces">0</strong></span>
+              <span><span data-i18n="simulator.statLength">Roll Used</span>: <strong id="simStatLength">0 cm</strong></span>
+              <span><span data-i18n="simulator.statEff">Efficiency</span>: <strong id="simStatEff" class="eff-accent">0%</strong></span>
+              <span><span data-i18n="simulator.statArea">Cut Area</span>: <strong id="simStatArea">0 m²</strong></span>
+            </div>
+            <div id="simStatusMsg" class="sim-status-msg">Ready to nest or stream HP-GL / GP-GL cut path.</div>
+          </div>
+        </div>
+
+        <div class="sim-bottom-note">
+          <span data-i18n="simulator.noteCta">Want all 35,000+ patterns on your shop plotter?</span>
+          <a href="#planes" id="simTrialNoteLink" data-i18n="simulator.noteLink">Download 7-Day Trial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Software Screenshots Gallery (WebGL2) -->
+    <section id="arquitectura" class="section-shell">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="gallery.eyebrow">DESKTOP SOFTWARE ARCHITECTURE</div>
+          <h2 class="section-title" data-lines-split>
+            <span class="reveal-line" data-i18n="gallery.titleLine1">Built for production bays,</span><br />
+            <span class="reveal-line muted-line" data-i18n="gallery.titleLine2">not slow web editors.</span>
+          </h2>
+          <p class="section-subtitle" data-reveal data-i18n="gallery.subtitle">
+            Native Windows application with instant local cache, encrypted vector vault, plotter calibration presets, and real-time material metrics.
+          </p>
+        </div>
+
+        <div id="galleryStage" class="gallery-stage"></div>
+      </div>
+    </section>
+
+    <!-- 4-Step Production Workflow -->
+    <section id="flujo" class="section-shell">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="workflow.eyebrow">4-STEP SHOP WORKFLOW</div>
+          <h2 class="section-title" data-lines-split>
+            <span class="reveal-line" data-i18n="workflow.titleLine1">From parked car to weeded film</span><br />
+            <span class="reveal-line muted-line" data-i18n="workflow.titleLine2">in under three minutes.</span>
+          </h2>
+          <p class="section-subtitle" data-reveal data-i18n="workflow.subtitle">
+            Engineered to remove repetitive manual prep between your plotter station and bay installers.
+          </p>
+        </div>
+
+        <div class="workflow-svg-box" aria-hidden="true">
+          <svg viewBox="0 0 1200 64" width="100%" height="64" fill="none">
+            <defs>
+              <linearGradient id="slyceFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#38BDF8" stop-opacity="1" />
+                <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.35" />
+              </linearGradient>
+            </defs>
+            <path d="M60 32 H1140" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+            <path id="workflowProgressPath" d="M60 32 H1140" stroke="url(#slyceFlowGrad)" stroke-width="2.5" stroke-dasharray="1080" stroke-dashoffset="0" />
+            <circle cx="150" cy="32" r="7" fill="#38BDF8" />
+            <circle cx="450" cy="32" r="7" fill="#38BDF8" />
+            <circle cx="750" cy="32" r="7" fill="#38BDF8" />
+            <circle cx="1050" cy="32" r="7" fill="#34d399" />
+          </svg>
+        </div>
+
+        <div id="workflowGrid" class="workflow-grid"></div>
+      </div>
+    </section>
+
+    <!-- USD Subscription Plans & 7-Day Free Trial -->
+    <section id="planes" class="section-shell">
+      <div class="container">
+        <div class="plans-top-row">
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="eyebrow" data-i18n="plans.eyebrow">TRANSPARENT USD PRICING</div>
+            <h2 class="section-title" data-lines-split>
+              <span class="reveal-line" data-i18n="plans.titleLine1">One complete All-Access suite.</span><br />
+              <span class="reveal-line muted-line" data-i18n="plans.titleLine2">Choose your billing cycle.</span>
+            </h2>
+            <p class="section-subtitle" data-reveal data-i18n="plans.subtitle">
+              Every subscription unlocks Exterior PPF, Interior PPF, Window Tint, Auto-Nesting, and cloud OTA drops—with 1 month free on 6-month billing and 2 months free on annual.
+            </p>
+          </div>
+
+          <div class="cycle-switcher" role="tablist" aria-label="Billing term">
+            <div id="cycleGlider" class="cycle-slider-glider" aria-hidden="true"></div>
+            <button type="button" class="cycle-btn" data-cycle="1m">1 Month</button>
+            <button type="button" class="cycle-btn is-active" data-cycle="6m">6 Months · 1 Free</button>
+            <button type="button" class="cycle-btn" data-cycle="12m">12 Months · 2 Free</button>
+          </div>
+        </div>
+
+        <div id="plansGrid" class="plans-grid"></div>
+
+        <div class="trial-banner" data-reveal>
+          <div>
+            <h3 data-i18n="plans.trialTitle">Need to test on your own plotter first?</h3>
+            <p data-i18n="plans.trialCopy">
+              Install Slyce PRO on Windows 10/11 and activate your complimentary 7-day full-access trial directly inside Account -&gt; Start 7-Day Trial. Zero credit card needed.
+            </p>
+          </div>
+          <button id="bannerTrialBtn" type="button" class="btn-pill btn-pill-accent" data-i18n="plans.trialBtn">
+            Request Windows Installer (7-Day Free Trial)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-shell">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="faq.eyebrow">TECHNICAL &amp; LICENSING FAQ</div>
+          <h2 class="section-title" data-lines-split>
+            <span class="reveal-line" data-i18n="faq.titleLine1">Questions shops ask</span><br />
+            <span class="reveal-line muted-line" data-i18n="faq.titleLine2">before switching plotters.</span>
+          </h2>
+        </div>
+
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="brand-link" aria-label="Slyce PRO Home">
+            <img src="/assets/slyce-logo-hd.png" alt="Slyce" class="brand-logo" />
+            <span class="brand-wordmark">Slyce</span>
+            <span class="brand-tag">PRO</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Automotive CAM pattern &amp; plotter control software engineered for high-output PPF and Window Tint studios.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colNav">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#simulador" data-i18n="nav.drawerLinks.simulator">Live CAM Simulator</a></li>
+            <li><a href="#arquitectura" data-i18n="nav.drawerLinks.architecture">Desktop Interface</a></li>
+            <li><a href="#planes" data-i18n="nav.drawerLinks.plans">Plans ($80 USD)</a></li>
+            <li><a href="#faq" data-i18n="nav.drawerLinks.faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colLegal">Legal &amp; Compliance</h4>
+          <ul class="footer-links">
+            <li><button id="footerTermsBtn" type="button" class="footer-link-btn" data-i18n="footer.termsLink">Terms &amp; EULA</button></li>
+            <li><button id="footerPrivacyBtn" type="button" class="footer-link-btn" data-i18n="footer.privacyLink">Privacy Policy</button></li>
+            <li><a href="/terms" target="_blank" rel="noopener">slycepro.com/terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colSupport">Direct Support</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:support@slycepro.com">support@slycepro.com</a></li>
+            <li><a id="footerCloudLink" href="https://slyce-cloud.up.railway.app" target="_blank" rel="noopener" data-i18n="footer.cloudLink">Shop Cloud Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">SLYCE</div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 Slyce LLC · Slyce PRO. All rights reserved.</span>
+        <span>Windows 10 / 11 (x64) · HP-GL / GP-GL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Trial Download & Subscription Registration -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeadingTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="modalEyebrow" class="eyebrow" style="margin-bottom:6px;">OFFICIAL 7-DAY FREE TRIAL</div>
+          <h3 id="modalHeadingTitle" style="margin:0 0 6px;font-family:var(--font-display);font-size:1.45rem;">Download Slyce PRO for Windows</h3>
+          <p id="modalSubDesc" style="margin:0;font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+            Enter your shop details to receive an immediate signed installer link and register your 7-day trial eligibility.
+          </p>
+        </div>
+        <button id="closeCheckoutModal" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <form id="leadCheckoutForm" class="modal-form">
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="inpWorkshopName" data-i18n="modals.labelShop">Workshop / Business Name *</label>
+            <input id="inpWorkshopName" class="field-input" type="text" required placeholder="Apex Tint &amp; PPF" />
+          </div>
+          <div>
+            <label class="field-label" for="inpManagerName" data-i18n="modals.labelManager">Owner / Manager Name *</label>
+            <input id="inpManagerName" class="field-input" type="text" required placeholder="Alex Rivera" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="inpEmail" data-i18n="modals.labelEmail">Shop Email Address *</label>
+            <input id="inpEmail" class="field-input" type="email" required placeholder="shop@domain.com" />
+          </div>
+          <div>
+            <label class="field-label" for="inpPhone" data-i18n="modals.labelPhone">Phone / WhatsApp *</label>
+            <input id="inpPhone" class="field-input" type="tel" required placeholder="+1 (305) 555-0192" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="inpCity" data-i18n="modals.labelCity">City &amp; State / Country *</label>
+            <input id="inpCity" class="field-input" type="text" required placeholder="Miami, FL · USA" />
+          </div>
+          <div>
+            <label class="field-label" for="inpAddress" data-i18n="modals.labelAddress">Street Address (Optional)</label>
+            <input id="inpAddress" class="field-input" type="text" placeholder="1420 NW 7th Ave" />
+          </div>
+        </div>
+
+        <label class="terms-check-wrap">
+          <input id="chkLeadTerms" type="checkbox" required />
+          <span>
+            <span data-i18n="modals.termsAgreePrefix">I accept the</span>
+            <button id="modalOpenLegalLink" type="button" data-i18n="modals.termsAgreeLink">Terms of License (EULA) &amp; Privacy Policy</button>.
+          </span>
+        </label>
+
+        <div id="modalFeedback" class="modal-feedback hidden"></div>
+
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px;">
+          <button id="cancelCheckoutModal" type="button" class="btn-pill" data-i18n="modals.cancelBtn">Cancel</button>
+          <button id="submitCheckoutBtn" type="submit" class="btn-pill btn-pill-accent">Get Windows Installer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox Preview -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <span id="lightboxTag" class="gallery-tag"></span>
+          <h3 id="lightboxTitle" style="margin:4px 0 0;font-family:var(--font-display);font-size:1.35rem;"></h3>
+        </div>
+        <button id="closeLightboxBtn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+      <p id="lightboxCopy" style="margin:14px 0 0;font-size:14px;color:var(--text-muted);line-height:1.6;"></p>
+    </div>
+  </div>
+
+  <!-- Modal: Legal Viewer -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="legalModalTitle" style="margin:0;font-family:var(--font-display);font-size:1.35rem;">Terms &amp; End User License Agreement</h3>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">v2026.1-SLYCE · support@slycepro.com</div>
+        </div>
+        <button id="closeLegalBtn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="legal-tabs">
+        <button id="legalTabTerms" type="button" class="legal-tab is-active" data-i18n="modals.legalTabTerms">Terms &amp; EULA</button>
+        <button id="legalTabPrivacy" type="button" class="legal-tab" data-i18n="modals.legalTabPrivacy">Privacy Policy</button>
+      </div>
+
+      <div id="legalModalBody" class="legal-scroll"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js?v=1.0.0"></script>
+</body>
+</html>
