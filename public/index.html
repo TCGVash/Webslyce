@@ -29,8 +29,8 @@
 
       <div class="header-right-cluster">
         <div class="mode-switch" role="group" aria-label="Film mode">
-          <button id="hdrModePpf" type="button" class="mode-switch-btn is-active" data-i18n="nav.modePpf">PPF Cut</button>
-          <button id="hdrModeTint" type="button" class="mode-switch-btn" data-i18n="nav.modeTint">Window Tint</button>
+          <button id="hdrModePpf" type="button" class="mode-switch-btn" data-i18n="nav.modePpf">PPF Cut</button>
+          <button id="hdrModeTint" type="button" class="mode-switch-btn is-active" data-i18n="nav.modeTint">Window Tint</button>
         </div>
 
         <button id="langSwitchBtn" type="button" class="lang-switch-btn" aria-label="Switch language EN / ES" title="Switch website language to Español">
@@ -124,109 +124,212 @@
       </div>
     </section>
 
-    <!-- Interactive 1:1 Worktable Simulator -->
+    <!-- Interactive 1:1 Worktable Simulator (Exact replica of Desktop Workbench) -->
     <section id="simulador" class="section-shell">
       <div class="container">
         <div class="section-header">
-          <div class="eyebrow" data-i18n="simulator.eyebrow">INTERACTIVE 1:1 WORKTABLE DEMO</div>
+          <div class="eyebrow" data-i18n="simulator.eyebrow">01 · LIVE WORKBENCH DEMO</div>
           <h2 class="section-title" data-lines-split>
-            <span class="reveal-line" data-i18n="simulator.titleLine1">Test the real CAM engine</span><br />
-            <span class="reveal-line muted-line" data-i18n="simulator.titleLine2">right inside your browser.</span>
+            <span class="reveal-line" data-i18n="simulator.titleLine1">Precision cutting</span><br />
+            <span class="reveal-line muted-line" data-i18n="simulator.titleLine2">every single day.</span>
           </h2>
           <p class="section-subtitle" data-reveal data-i18n="simulator.subtitle">
-            Sample vehicle loaded from Slyce PRO: 2026 Mazda CX-30 4D SUV. Drag patterns, inspect dimensions, toggle Window Tint / PPF Exterior, run Auto-Nesting, or simulate the plotter blade.
+            Use the real cutting table in centimeters: select or marquee-box patterns, move, rotate, split kits, test NFP Auto-Nesting, and simulate the complete plotter cut.
           </p>
         </div>
 
-        <div id="simulatorContainer" class="sim-shell" data-reveal>
-          <div class="sim-topbar">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-              <div id="simVehicleLabel" class="sim-vehicle-pill">
-                <span class="mono-yr">2026</span> Mazda CX-30 4D SUV · Standard
-              </div>
-              <div class="sim-mod-tabs" role="tablist">
-                <button id="btnModTint" type="button" class="sim-mod-btn is-active" data-i18n="simulator.modTint">Window Tint</button>
-                <button id="btnModPpf" type="button" class="sim-mod-btn" data-i18n="simulator.modPpf">PPF Exterior</button>
-              </div>
-            </div>
-
-            <div class="sim-roll-group">
-              <span class="sim-roll-label" data-i18n="simulator.badgeRoll">ROLL WIDTH</span>
-              <button type="button" class="sim-roll-btn" data-roll-cm="61">24"</button>
-              <button type="button" class="sim-roll-btn" data-roll-cm="91.4">36"</button>
-              <button type="button" class="sim-roll-btn is-active" data-roll-cm="101.6">40"</button>
-              <button type="button" class="sim-roll-btn" data-roll-cm="152.4">60"</button>
-            </div>
-          </div>
-
-          <div class="sim-toolbar">
-            <div class="sim-tool-cluster">
-              <button id="btnAddStandardKit" type="button" class="sim-btn" data-i18n="simulator.btnFullKit">Load Full Kit</button>
-              <button id="btnAutoNest" type="button" class="sim-btn" data-i18n="simulator.btnAutoNest">Auto-Nest</button>
-              <button id="btnCamPreview" type="button" class="sim-btn" data-i18n="simulator.btnCamPreview">Blade Path</button>
-              <button id="btnUndo" type="button" class="sim-btn" disabled title="Ctrl+Z">↺</button>
-              <button id="btnRedo" type="button" class="sim-btn" disabled title="Ctrl+Y">↻</button>
-              <button id="btnRotLeft" type="button" class="sim-btn" data-i18n="simulator.btnRotLeft">-90°</button>
-              <button id="btnRotRight" type="button" class="sim-btn" data-i18n="simulator.btnRotRight">+90°</button>
-              <button id="btnMirrorH" type="button" class="sim-btn" data-i18n="simulator.btnMirrorH">Flip H</button>
-              <button id="btnMirrorV" type="button" class="sim-btn" data-i18n="simulator.btnMirrorV">Flip V</button>
-              <button id="btnUngroupPiece" type="button" class="sim-btn" data-i18n="simulator.btnUngroup">Split Parts</button>
-              <button id="btnDuplicate" type="button" class="sim-btn" data-i18n="simulator.btnDuplicate">Duplicate</button>
-              <button id="btnDeletePiece" type="button" class="sim-btn sim-btn-danger" data-i18n="simulator.btnDelete">Delete</button>
-              <button id="btnFitView" type="button" class="sim-btn" data-i18n="simulator.btnFitView">Fit Roll</button>
-              <button id="btnClearTable" type="button" class="sim-btn" data-i18n="simulator.btnClearTable">Clear</button>
-            </div>
-
-            <button id="btnCutNow" type="button" class="sim-btn sim-btn-cut">
-              <span id="btnCutLabel" data-i18n="simulator.btnCutNow">SEND TO CUT</span>
+        <div id="simulatorContainer" class="app-sim-shell" data-reveal>
+          <!-- Left Module Rail: PPF / Tint -->
+          <aside class="app-left-rail" aria-label="Modules">
+            <button type="button" class="app-mod-item" id="nav-item-ppf" data-cursor="PPF">
+              <span class="app-mod-circle">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="app-mod-label" data-i18n="simulator.railPpf">PPF</span>
             </button>
-          </div>
 
-          <div class="sim-grid">
-            <div class="sim-canvas-wrap" data-cursor="DRAG">
-              <canvas id="workbenchCanvas"></canvas>
+            <button type="button" class="app-mod-item is-active" id="nav-item-tint" data-cursor="TINT">
+              <span class="app-mod-circle">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M3 17V7a2 2 0 0 1 2-2h11l4 5.5v6.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <path d="M16 5.5v5H20"></path>
+                  <path d="M7 14l4-4M11 15l4-4M15 16l3-3"></path>
+                </svg>
+              </span>
+              <span class="app-mod-label" data-i18n="simulator.railTint">Tint</span>
+            </button>
+          </aside>
 
-              <div class="sim-inspector-bar">
-                <div id="simInspectorEmpty" class="sim-inspector-empty" data-i18n="simulator.selectedPieceEmpty">
-                  Click any piece on the bed to inspect rotation, dimensions, or edge offset.
+          <!-- Center Area: Vehicle Bar + CAM Toolbar + Canvas Worktable + Bottom Status Bar -->
+          <div class="app-center-area">
+            <div class="app-vehicle-bar">
+              <div class="app-selectors">
+                <span class="app-sel-label" data-i18n="simulator.yearLabel">Year</span>
+                <span class="app-sel-pill" id="simYearText">2026</span>
+
+                <span class="app-sel-label" data-i18n="simulator.makeLabel">Make</span>
+                <span class="app-sel-pill" id="simMakeText">Mazda</span>
+
+                <span class="app-sel-label" data-i18n="simulator.modelLabel">Model</span>
+                <span class="app-sel-pill" id="simModelText">CX-30 4D SUV</span>
+
+                <span class="app-sel-label" data-i18n="simulator.editionLabel">Edition</span>
+                <span class="app-sel-pill is-accent" id="simVersionText">Standard</span>
+              </div>
+
+              <button type="button" class="app-kit-btn" id="btnAddStandardKit" data-cursor="FULL KIT">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span data-i18n="simulator.btnFullKit">Full Kit</span>
+              </button>
+            </div>
+
+            <div class="app-cam-toolbar" role="toolbar" aria-label="Worktable tools">
+              <div class="app-cam-group">
+                <button type="button" class="app-nest-btn" id="btnAutoNest" data-cursor="AUTO-NEST">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+                    <rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+                    <rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+                    <rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+                  </svg>
+                  <span data-i18n="simulator.btnAutoNest">Auto-Nesting</span>
+                </button>
+
+                <span class="cam-sep"></span>
+
+                <button type="button" class="cam-circle active" id="btnToolSelect" title="Select / Drag">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"></path></svg>
+                </button>
+                <button type="button" class="cam-circle" id="btnToolPan" title="Hand / Pan Bed">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4"></path><path d="M14 10V4a2 2 0 0 0-4 0v6"></path><path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+                </button>
+
+                <span class="cam-sep"></span>
+
+                <button type="button" class="cam-circle" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg>
+                </button>
+                <button type="button" class="cam-circle" id="btnRedo" title="Redo (Ctrl+Y)" disabled>
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"></path></svg>
+                </button>
+
+                <span class="cam-sep"></span>
+
+                <button type="button" class="cam-circle" id="btnPullOrigin" title="Pull to Origin">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="3" x2="12" y2="7"></line><line x1="12" y1="17" x2="12" y2="21"></line><line x1="3" y1="12" x2="7" y2="12"></line><line x1="17" y1="12" x2="21" y2="12"></line></svg>
+                </button>
+
+                <button type="button" class="cam-pill-rot" id="btnRotLeft">-90°</button>
+                <button type="button" class="cam-pill-rot" id="btnRotRight">+90°</button>
+                <button type="button" class="cam-pill-rot" id="btnRot180">180°</button>
+
+                <button type="button" class="cam-circle" id="btnMirrorH" title="Horizontal Mirror">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M8 7l-5 5 5 5V7z"></path><path d="M16 7l5 5-5 5V7z"></path></svg>
+                </button>
+                <button type="button" class="cam-circle" id="btnMirrorV" title="Vertical Mirror">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12h18"></path><path d="M7 8l5-5 5 5H7z"></path><path d="M7 16l5 5 5-5H7z"></path></svg>
+                </button>
+
+                <span class="cam-sep"></span>
+
+                <button type="button" class="cam-circle" id="btnUngroupPiece" title="Split multi-contour kit">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+                </button>
+                <button type="button" class="cam-circle" id="btnDuplicate" title="Duplicate selected">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="13" height="13" x="9" y="9" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+                <button type="button" class="cam-circle is-danger" id="btnDeletePiece" title="Remove pattern">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+                <button type="button" class="cam-circle" id="btnClearTable" title="Clear table">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                </button>
+
+                <button type="button" class="cam-trajectory-pill" id="btnCamPreview">
+                  <span class="traj-dot"></span>
+                  <span data-i18n="simulator.btnCamPreview">Show Blade Path</span>
+                </button>
+              </div>
+
+              <div class="app-cam-group app-cam-roll-group">
+                <div class="roll-dropdown-group" role="group" aria-label="Roll width in centimeters">
+                  <button type="button" class="cam-pill-rot" data-roll-cm="61">61 cm</button>
+                  <button type="button" class="cam-pill-rot is-active" data-roll-cm="101.6"><span class="hide-xs" data-i18n="simulator.rollPrefix">Roll </span>101.6 cm</button>
+                  <button type="button" class="cam-pill-rot" data-roll-cm="152.4">152.4 cm</button>
+                  <button type="button" class="cam-pill-rot" data-roll-cm="183">183 cm</button>
                 </div>
-                <div id="simInspectorFields" class="sim-inspector-fields hidden">
-                  <strong id="inspPieceName" style="color:#38BDF8;">—</strong>
-                  <label class="sim-field-group">
-                    <span data-i18n="simulator.statAngle">Rotation</span>
-                    <input id="inspAngle" type="number" step="15" value="0" />°
-                  </label>
-                  <label class="sim-field-group">
-                    <span data-i18n="simulator.statMargin">Margin Offset (cm)</span>
-                    <input id="inspMarginCm" type="number" step="0.2" min="-2" max="6" value="0" />
-                  </label>
-                  <div id="simCutoutsStrip" class="sim-cutouts-strip"></div>
+                <span class="unit-badge-cm hide-xs" data-i18n="simulator.unitBadgeCm">Centimeters (cm)</span>
+              </div>
+            </div>
+
+            <div class="app-canvas-frame">
+              <div class="app-canvas-wrap" id="canvasContainer" data-cursor="DRAG">
+                <canvas id="workCanvas" aria-label="Slyce PRO Live Cutting Bed"></canvas>
+              </div>
+
+              <div class="app-canvas-dock">
+                <div class="piece-inspector-floating" id="pieceInspector">
+                  <strong id="inspName" data-i18n="simulator.noPiece">None selected</strong>
+                  <span class="insp-sep"></span>
+                  <div class="insp-controls-inline">
+                    <label class="insp-input-group">
+                      <span data-i18n="simulator.angleLabel">Angle:</span>
+                      <input type="number" id="inspAngle" step="15" value="0" />
+                      <span>°</span>
+                    </label>
+                    <label class="insp-input-group">
+                      <span data-i18n="simulator.marginLabel">Margin:</span>
+                      <input type="number" id="inspMarginCm" step="0.2" min="-2" max="6" value="0.0" />
+                      <span>cm</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="floating-zoom-hud">
+                  <button type="button" class="zoom-fit" id="btnFitView" data-i18n="simulator.btnFitView">Fit Roll</button>
                 </div>
               </div>
             </div>
 
-            <aside class="sim-sidebar">
-              <div class="sim-sidebar-head">
-                <span data-i18n="simulator.piecesHeader">VEHICLE PATTERNS</span>
-                <span>CX-30</span>
+            <div class="app-bottom-bar">
+              <div class="app-stats-row">
+                <span><span data-i18n="simulator.piecesWord">Pieces:</span> <strong id="statPieces">0 on bed</strong></span>
+                <span><span data-i18n="simulator.rollWord">Roll:</span> <strong id="statRollWidth">101.6 cm</strong></span>
+                <span><span data-i18n="simulator.usableWord">Usable:</span> <strong id="statUsableWidth">99.7 cm</strong></span>
+                <span><span data-i18n="simulator.lengthWord">Length:</span> <strong class="val-accent" id="statUsedLength">0.00 cm</strong></span>
+                <span><span data-i18n="simulator.efficiencyWord">Efficiency:</span> <strong class="val-ok" id="statEfficiency">—</strong></span>
+                <span class="hide-sm" id="statCutMeters">Linear cut: 0.00 m</span>
+                <span class="fit-ok" id="statFitAlert" data-i18n="simulator.withinArea">Within usable area</span>
               </div>
-              <div id="piecesList" class="sim-pieces-list"></div>
-            </aside>
+
+              <button type="button" class="app-cut-cta" id="btnCutNow">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <line x1="20" x2="8.12" y1="4" y2="15.88"></line>
+                  <line x1="14.47" x2="20" y1="14.48" y2="20"></line>
+                  <line x1="8.12" x2="12" y1="8.12" y2="12"></line>
+                </svg>
+                <span id="btnCutLabel" data-i18n="simulator.btnCutNow">SEND TO CUT</span>
+              </button>
+            </div>
           </div>
 
-          <div class="sim-statusbar">
-            <div class="sim-stats-strip">
-              <span><span data-i18n="simulator.statPieces">On Bed</span>: <strong id="simStatPieces">0</strong></span>
-              <span><span data-i18n="simulator.statLength">Roll Used</span>: <strong id="simStatLength">0 cm</strong></span>
-              <span><span data-i18n="simulator.statEff">Efficiency</span>: <strong id="simStatEff" class="eff-accent">0%</strong></span>
-              <span><span data-i18n="simulator.statArea">Cut Area</span>: <strong id="simStatArea">0 m²</strong></span>
+          <!-- Right Categorized Pattern Panel -->
+          <aside class="app-pieces-aside" aria-label="Vehicle patterns">
+            <div class="pieces-aside-head">
+              <span data-i18n="simulator.piecesHeader">VEHICLE PATTERNS</span>
             </div>
-            <div id="simStatusMsg" class="sim-status-msg">Ready to nest or stream HP-GL / GP-GL cut path.</div>
-          </div>
+            <div class="pieces-aside-list" id="piecesList"></div>
+            <div class="pieces-aside-foot" id="piecesFooterSummary">Total for 2026 CX-30 4D SUV: 9 pieces</div>
+          </aside>
         </div>
 
         <div class="sim-bottom-note">
-          <span data-i18n="simulator.noteCta">Want all 35,000+ patterns on your shop plotter?</span>
+          <span data-i18n="simulator.noteCta">Want all 35,000+ vehicle patterns running on your shop plotter?</span>
           <a href="#planes" id="simTrialNoteLink" data-i18n="simulator.noteLink">Download 7-Day Trial</a>
         </div>
       </div>

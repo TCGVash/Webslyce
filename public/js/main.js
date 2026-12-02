@@ -13,7 +13,7 @@ import {
 } from './legal-content.js';
 import { initWebGLHero } from './webgl-hero.js';
 import { initWebGLGallery } from './webgl-gallery.js';
-import { initCutSimulator } from './simulator.js';
+import { initSimulator } from './simulator.js';
 import { getWebCopy, getWebLang, setWebLang } from './i18n-web.js';
 
 function getByPath(obj, pathStr) {
@@ -47,7 +47,7 @@ function updateStaticTranslations(lang) {
   // Update cursor hints
   const miniCard = document.getElementById('heroMiniCard');
   if (miniCard) miniCard.dataset.cursor = copy.modals.cursorInspect;
-  const simCanvasWrap = document.querySelector('.sim-canvas-wrap');
+  const simCanvasWrap = document.getElementById('canvasContainer');
   if (simCanvasWrap) simCanvasWrap.dataset.cursor = copy.modals.cursorDrag;
 
   // Header language toggle visual state
@@ -358,19 +358,26 @@ function bootstrap() {
   if (glCanvas && vecCanvas) {
     heroCtrl = initWebGLHero(glCanvas, vecCanvas);
   }
-  simCtrl = initCutSimulator(document.getElementById('simulatorContainer'));
+  const hdrPpf = document.getElementById('hdrModePpf');
+  const hdrTint = document.getElementById('hdrModeTint');
+  const syncHeaderModeOnly = (mod) => {
+    const isTint = mod === 'TINT';
+    hdrPpf?.classList.toggle('is-active', !isTint);
+    hdrTint?.classList.toggle('is-active', isTint);
+    heroCtrl?.setMode(mod);
+  };
+
+  simCtrl = initSimulator({
+    onModuleChange: syncHeaderModeOnly,
+  });
+  syncHeaderModeOnly('TINT');
   galleryCtrl = initWebGLGallery(document.getElementById('galleryStage'), {
     onSelectSlide: (item) => openLightbox(item),
   });
 
   // Hero mode switch (PPF <-> Window Tint) synced with Simulator
-  const hdrPpf = document.getElementById('hdrModePpf');
-  const hdrTint = document.getElementById('hdrModeTint');
   const switchFilmMode = (mod) => {
-    const isTint = mod === 'TINT';
-    hdrPpf?.classList.toggle('is-active', !isTint);
-    hdrTint?.classList.toggle('is-active', isTint);
-    heroCtrl?.setMode(mod);
+    syncHeaderModeOnly(mod);
     simCtrl?.setModule(mod);
   };
   hdrPpf?.addEventListener('click', () => switchFilmMode('PPF'));
