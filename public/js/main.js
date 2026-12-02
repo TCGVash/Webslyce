@@ -481,12 +481,13 @@ function bootstrap() {
           throw new Error(data.error || 'Request failed.');
         }
         fb.className = 'modal-feedback is-success';
-        fb.innerHTML = `
-          <strong>${copy.modals.successTrialTitle}</strong> ${data.message || ''}<br/>
-          <a href="${data.downloadUrl}" style="display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;background:#38BDF8;color:#051018;font-weight:700;">
-            ${copy.modals.successDownloadBtn}
-          </a>
-        `;
+        fb.textContent = '';
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = copy.modals.successTrialTitle;
+        fb.appendChild(titleEl);
+        if (data.message) {
+          fb.appendChild(document.createTextNode(' ' + data.message));
+        }
       }
     } catch (err) {
       fb.className = 'modal-feedback is-error';

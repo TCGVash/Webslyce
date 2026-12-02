@@ -380,19 +380,22 @@ function renderDownloadPage({ valid, reason, payload, token, lang, req }) {
   const sizeLabel = installer ? formatBytes(installer.sizeBytes) : 'Windows x64';
   const fileName = installer?.fileName || 'Slyce_PRO_Setup_v1.0.0.exe';
   const origin = getPublicOrigin(req);
-  const directDownloadHref = token
+  const directDownloadHref = valid && token
     ? `/api/installer-pack?token=${encodeURIComponent(token)}`
-    : '/api/installer-pack';
+    : `${origin}/#planes`;
   const altLang = isEs ? 'en' : 'es';
   const switchHref = token
     ? `/descarga?token=${encodeURIComponent(token)}&lang=${altLang}`
     : `/descarga?lang=${altLang}`;
   const expiresText = payload?.exp ? formatExpirationText(payload.exp, lang) : '';
   const shopLabel = payload?.workshopName ? escapeHtml(payload.workshopName) : (isEs ? 'Taller Autorizado' : 'Authorized Workshop');
+  const isMissing = reason === 'missing';
 
   const pageTitle = valid
     ? (isEs ? 'Descargar Slyce PRO para Windows' : 'Download Slyce PRO for Windows')
-    : (isEs ? 'Enlace de Descarga Expirado o Inválido' : 'Download Link Expired or Invalid');
+    : isMissing
+      ? (isEs ? 'Enlace Temporal por Correo Requerido' : 'Temporary Email Link Required')
+      : (isEs ? 'Enlace de Descarga Expirado o Inválido' : 'Download Link Expired or Invalid');
 
   const css = `
     :root { --bg:#040507; --card:#0b0d13; --border:rgba(255,255,255,0.1); --text:#f3f5fa; --muted:#9aa3b8; --accent:#38BDF8; --accent-ink:#051018; }
@@ -434,12 +437,16 @@ function renderDownloadPage({ valid, reason, payload, token, lang, req }) {
       <a href="/"><img class="logo" src="/assets/slyce-logo-hd.png" alt="${BRAND_NAME}"></a>
       <a class="lang-pill" href="${escapeHtml(switchHref)}">${isEs ? 'Switch to EN' : 'Cambiar a ES'}</a>
     </div>
-    <div class="eyebrow warn">${escapeHtml(reason === 'expired' ? (isEs ? 'Enlace Expirado' : 'Link Expired') : (isEs ? 'Token Inválido' : 'Invalid Token'))}</div>
+    <div class="eyebrow warn">${escapeHtml(isMissing ? (isEs ? 'Acceso Solo por Correo' : 'Email Link Required') : (reason === 'expired' ? (isEs ? 'Enlace Expirado' : 'Link Expired') : (isEs ? 'Token Inválido' : 'Invalid Token')))}</div>
     <h1>${escapeHtml(pageTitle)}</h1>
     <p>${isEs
-      ? 'Este enlace de descarga caducó o no es válido. Solicita una nueva descarga gratuita de 7 días desde nuestra página principal.'
-      : 'This private installer link has expired or is no longer valid. Request a fresh 7-day trial link from the home page.'}</p>
-    <a class="btn" href="${escapeHtml(origin)}/#planes">${isEs ? 'Solicitar Nuevo Enlace' : 'Request New Installer Link'}</a>
+      ? (isMissing
+          ? 'Las descargas de Slyce PRO solo están disponibles mediante un enlace temporal enviado a tu correo electrónico.'
+          : 'Este enlace de descarga caducó o no es válido. Solicita un nuevo enlace temporal por correo desde nuestra página principal.')
+      : (isMissing
+          ? 'Slyce PRO downloads are only available through a private temporary link sent to your email.'
+          : 'This private installer link has expired or is no longer valid. Request a fresh temporary link by email from the home page.')}</p>
+    <a class="btn" href="${escapeHtml(origin)}/#planes">${isEs ? 'Solicitar Enlace por Correo' : 'Request Email Link'}</a>
   </main>
 </body>
 </html>`;
@@ -620,26 +627,28 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && pathname === '/descarga') {
       const token = String(reqUrl.searchParams.get('token') || '').trim();
-      const check = token ? verifyDownloadToken(token) : { valid: true, payload: { lang: 'en' }, publicFallback: true };
+      const check = token ? verifyDownloadToken(token) : { valid: false, reason: 'missing' };
       const lang = normalizeLang(reqUrl.searchParams.get('lang') || check.payload?.lang || 'en');
       const html = renderDownloadPage({
         valid: check.valid,
         reason: check.reason,
         payload: check.payload,
-        token: check.valid && !check.publicFallback ? token : '',
+        token: check.valid ? token : '',
         lang,
         req,
       });
-      return sendHtml(res, check.valid ? 200 : 410, html);
+      const statusCode = check.valid ? 200 : (check.reason === 'missing' ? 403 : 410);
+      return sendHtml(res, statusCode, html);
     }
 
     if (req.method === 'GET' && pathname === '/api/installer-pack') {
       const token = String(reqUrl.searchParams.get('token') || '').trim();
-      if (token) {
-        const check = verifyDownloadToken(token);
-        if (!check.valid) {
-          return sendJson(res, 410, { ok: false, error: 'Download token expired or invalid.' });
-        }
+      if (!token) {
+        return sendJson(res, 403, { ok: false, error: 'A valid temporary email download link is required.' });
+      }
+      const check = verifyDownloadToken(token);
+      if (!check.valid) {
+        return sendJson(res, 410, { ok: false, error: 'Download token expired or invalid.' });
       }
       const localExe = findLocalInstallerExe();
       if (localExe) {
@@ -746,6 +755,16 @@ const server = http.createServer(async (req, res) => {
         html: emailPayload.html,
       });
 
+      if (!emailRes.sent) {
+        console.error('[EMAIL ERROR] Trial temporary link email failed:', JSON.stringify(emailRes));
+        return sendJson(res, 502, {
+          ok: false,
+          error: lang === 'es'
+            ? 'No pudimos enviar el enlace temporal a tu correo en este momento. Verifica tu dirección e intenta de nuevo.'
+            : 'We could not send the temporary download link to your email right now. Please verify your email address and try again.',
+        });
+      }
+
       const record = {
         id,
         workshopName,
@@ -756,7 +775,7 @@ const server = http.createServer(async (req, res) => {
         city,
         lang,
         sourceOrigin: origin,
-        emailDispatched: Boolean(emailRes.sent),
+        emailDispatched: true,
         downloadExpiresAt,
         createdAt: new Date().toISOString(),
       };
@@ -767,12 +786,11 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         ok: true,
         id,
-        emailDispatched: Boolean(emailRes.sent),
-        downloadUrl,
+        emailDispatched: true,
         expiresAt: downloadExpiresAt,
         message: lang === 'es'
-          ? 'Tu solicitud fue registrada. Descarga Slyce PRO y activa la prueba gratuita de 7 días dentro del software.'
-          : 'Your request is registered. Download Slyce PRO and activate your 7-day free trial right inside the app.',
+          ? 'Te enviamos un enlace temporal de descarga (válido por 72 horas) a tu correo electrónico. Revisa tu bandeja de entrada o spam.'
+          : 'We sent a temporary download link (valid for 72 hours) to your email. Please check your inbox or spam folder.',
       });
     }
 
